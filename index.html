@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Մաթեմատիկայի հրաշքների աշխարհ — Մենթալ մաթեմատիկա 6–10 տարեկանների համար</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button class="brand-btn" data-nav="home" title="Գլխավոր էջ">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FBBF24"/>
+                <stop offset="100%" stop-color="#F97316"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#brandGrad)" stroke="#FFF" stroke-width="3"/>
+            <path d="M24 9 L28 18 L38 19 L30 26 L32 36 L24 31 L16 36 L18 26 L10 19 L20 18 Z" fill="#FFF8DC"/>
+            <circle cx="20" cy="22" r="2" fill="#1E293B"/>
+            <circle cx="28" cy="22" r="2" fill="#1E293B"/>
+            <path d="M20 27 Q24 30 28 27" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Մաթեմատիկայի աշխարհ</span>
+          <span class="brand-sub">Խաղալով՝ դառնում ենք հանճար</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Հիմնական մենյու">
+        <button class="nav-pill active" data-nav="home">🏠 Գլխավոր</button>
+        <button class="nav-pill" data-nav="levels">🗺️ Մակարդակներ</button>
+        <button class="nav-pill" data-nav="logic-hub">🎮 Խաղեր</button>
+        <button class="nav-pill" data-nav="daily-training">⚡ Օրվա մարզում</button>
+        <button class="nav-pill" data-nav="progress">📊 Առաջընթաց</button>
+        <button class="nav-pill" data-nav="rewards">🏆 Պարգևներ</button>
+        <button class="nav-pill" data-nav="parent">👨‍👩‍👧 Ծնողի վահանակ</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="stat-chips" id="header-stats">
+          <span class="chip chip-star" title="Աստղեր">⭐ <strong id="hdr-stars">0</strong></span>
+          <span class="chip chip-pts" title="Միավորներ">💎 <strong id="hdr-points">0</strong></span>
+        </div>
+
+        <button class="icon-btn" id="sound-toggle-btn" title="Ձայնի միացում/անջատում" aria-label="Ձայնի կառավարում">
+          🔊
+        </button>
+
+        <button class="profile-pill" data-nav="profile" id="hdr-profile-btn" title="Իմ անձնագիրը">
+          <span class="profile-avatar-mini" id="hdr-avatar">🦊</span>
+          <span class="profile-name-mini" id="hdr-name">Հյուր</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="app-main" role="main">
+    <!-- Dynamic pages rendered here -->
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Բջջային մենյու">
+    <button class="mob-nav-btn active" data-nav="home"><span>🏠</span><small>Գլխավոր</small></button>
+    <button class="mob-nav-btn" data-nav="levels"><span>🗺️</span><small>Մակարդակ</small></button>
+    <button class="mob-nav-btn" data-nav="logic-hub"><span>🎮</span><small>Խաղեր</small></button>
+    <button class="mob-nav-btn" data-nav="daily-training"><span>⚡</span><small>Մարզում</small></button>
+    <button class="mob-nav-btn" data-nav="progress"><span>📊</span><small>Առաջընթաց</small></button>
+  </nav>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Scripts loaded in clean dependency order (works on both file:// and http://) -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/games-core.js"></script>
+  <script src="js/games-extra.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
